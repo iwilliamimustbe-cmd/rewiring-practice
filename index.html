@@ -12,35 +12,17 @@
     <link rel="stylesheet" crossorigin href="./assets/index-Bx4PS0ZT.css">
   </head>
   <body>
+    <div id="site-chrome"></div>
     <div id="root"></div>
     <!--
       Water the Branch: this repo is the built static site, so it has no build-time
       env vars. Set data-donate-url to the public donation page
-      (https://your-network-domain/donate) to show a footer link. Leave it empty
-      to keep the link hidden. Do not put Stripe keys here. The practice app
-      source in self-hypnosis-behavioral-rewiring uses VITE_DONATE_URL instead.
+      (https://your-network-domain/donate) to show the donate button. Leave it empty
+      to keep the button hidden and show "Donations coming soon" on About the Empty.
+      Do not put Stripe keys here. The practice app source in
+      self-hypnosis-behavioral-rewiring uses VITE_DONATE_URL instead.
     -->
     <script id="donate-config" data-donate-url=""></script>
-    <script>
-      (function () {
-        var raw = (document.getElementById("donate-config").getAttribute("data-donate-url") || "").trim();
-        var href = null;
-        try {
-          var parsed = new URL(raw);
-          if (parsed.protocol === "https:" || parsed.protocol === "http:") href = parsed.toString();
-        } catch (e) {}
-        if (!href) return;
-        var footer = document.createElement("footer");
-        footer.style.cssText = "text-align:center;padding:16px 16px 24px;font:600 14px/1.5 Figtree,system-ui,sans-serif;background:#121411;color:#cfc8b8";
-        var link = document.createElement("a");
-        link.href = href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Water the Branch";
-        link.style.cssText = "color:#e4b15a;text-decoration:none";
-        footer.appendChild(link);
-        document.body.appendChild(footer);
-      })();
-    </script>
+    <script src="./donate-chrome.js"></script>
   </body>
 </html>
