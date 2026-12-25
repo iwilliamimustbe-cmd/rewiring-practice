@@ -14,6 +14,12 @@ This site has no build pipeline or environment variables. To show the **Water th
 
 Leave the attribute empty to hide the button. The About the Empty page then shows "Donations coming soon" instead. Only `http://` and `https://` addresses are used. Do not put Stripe keys in this repository.
 
+## Buy access (Self-Hypnosis)
+
+`buy.html` sells the paid Self-Hypnosis subscription for $19.99/month through a Stripe payment link (`buy.stripe.com`). `thank-you.html` is the page Stripe returns to after payment. The header on every page links to `buy.html`.
+
+The subscription is educational self-help only and is not diagnosis or treatment. Cancellations are handled in Stripe's customer portal, so no server code is needed here.
+
 When this site is rebuilt from `self-hypnosis-behavioral-rewiring`, set `VITE_DONATE_URL` in that repo at build time instead.
 
 ## Checking the pages

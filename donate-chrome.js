@@ -25,8 +25,10 @@
   var home = el("a", { href: "./index.html" }, "Rewiring practice");
   home.style.color = "#f4f0e6";
   var about = el("a", { href: "./about.html" }, "About the Empty");
+  var buy = el("a", { href: "./buy.html" }, "Self-Hypnosis · $19.99/mo");
   left.appendChild(home);
   left.appendChild(about);
+  left.appendChild(buy);
   bar.appendChild(left);
 
   var right = document.createElement("div");
